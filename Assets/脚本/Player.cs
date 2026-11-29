@@ -10,47 +10,50 @@ public class Player : MonoBehaviour
 
     // Start is called before the first frame update
     public float speed;//角色速度设置
-    public float repairspeed;
-    public float Jumppower;
-    public float offset;
+    public float repairspeed;//修理速度
+    public float Jumppower;//跳跃程度
+    public float offset;//偏移量
 
     public GameObject flashlight;//手电筒组件
-    public GameObject Door;
-    public GameObject Exit;
-    public GameObject props;
+    public GameObject Door;//安全出口
+    public GameObject props;//手电筒道具
 
-    public Animator playeranimator;
+    public Animator playeranimator;//角色动画
 
-    public Sprite repairsprite;
+    public Sprite repairsprite;//修理贴图
+
+
+    //public LoadingTest loading;
+    public GameTest gameui;//UI文本
+    public Light2D selflight;//角色光照
+    public CameraFollow cameras;//相机文本
+    public PressureZone pressure;//压力源文本
+   
+    private Rigidbody2D rg;//刚体
     
-
-    public GameTest gameui;
-    public Light2D selflight;
-    public CameraFollow cameras;
-    public PressureZone pressure;
-
-    private Rigidbody2D rg;
+    private SpriteRenderer sprite;//库俄色贴图
     
-    private SpriteRenderer sprite;
-    
-    private CapsuleCollider2D capsuleCollider;
+    private CapsuleCollider2D capsuleCollider;//角色碰撞体
 
-    public LayerMask whatIsGround;
+    private GameObject lightobj;//初始化的空物体
 
-    public List<RepairTest> repairs;
-    private float slopecheckDistance = 0.5f;
+    public LayerMask whatIsGround;//用来给射线判断地面的
 
-    private bool isground = false;
+    public List<RepairTest> repairs;//修理点列表
+    private float slopecheckDistance = 0.5f;//射线长度
+
+    private bool isground = false;//地面初始判断为否
     private Vector2 hitnormal;
-    private Vector2 collidersize;
-    private Vector2 dir;
+    private Vector2 collidersize;//计算角色碰撞体的大小
+    private Vector2 dir;//用于移动的名字
+    private Vector2 local;//用于储存初始坐标
     void Start()
     {
         rg = GetComponent<Rigidbody2D>();
         sprite = GetComponent<SpriteRenderer>();
         capsuleCollider = GetComponent<CapsuleCollider2D>();
         collidersize = capsuleCollider.size;
-        Debug.Log(collidersize);
+        local = transform.localPosition;//定位初始坐标
     }
 
     // Update is called once per frame
@@ -65,7 +68,7 @@ public class Player : MonoBehaviour
         float flashditance = Vector2.Distance(mousepos,flashpos);
         selflight.pointLightInnerRadius = flashditance;
        flashlight.transform.rotation = Quaternion.Euler(0,0,flashangle+90);//手电筒跟随鼠标
-        if (a > 0 || (flashangle > 90 ||flashangle < -90))
+        if (a < 0 || (flashangle <90 &&flashangle > -90))
         {
             sprite.flipX = true;
          }
@@ -76,25 +79,32 @@ public class Player : MonoBehaviour
         SlopCheck();
         if (Input.GetKeyDown(KeyCode.Space) && isground)
         {
-            rg.AddForce(Vector2.up*Jumppower);
+            rg.AddForce(Vector2.up*Jumppower);//角色跳跃
             
         }
         if (a!=0)
         {
-            playeranimator.SetBool("Walk",true);
+            playeranimator.SetBool("Walk",true);//a和d键位触发进行行走动画
         }
         if (a==0)
         {
-            playeranimator.SetBool("Walk", false);
+            playeranimator.SetBool("Walk", false);//没有则不触发
         }
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            playeranimator.SetBool("Jump", true);
+            playeranimator.SetBool("Jump", true);//空格键按下就触发跳跃动画
         }
         if (Input.GetKeyUp(KeyCode.Space))
         {
-            playeranimator.SetBool("Jump", false);
+            playeranimator.SetBool("Jump", false);//空格键弹起就结束动画
         }
+    }
+    public void Init()
+    {
+        flashlight.gameObject.SetActive(false);//灯光关闭
+        transform.position = local;//回归原来位置
+        lightobj=Instantiate(props.gameObject);//初始化手电筒道具
+    
     }
 
     public float Angle(Vector2 a,Vector2 b)
@@ -108,44 +118,44 @@ public class Player : MonoBehaviour
         Vector2 checkPos = transform.position - new Vector3(0f,collidersize.y/2);
         if (SlopCheckVertical(checkPos))
         {
-            dir = dir -hitnormal*Vector2.Dot(dir,hitnormal);
+            dir = dir -hitnormal*Vector2.Dot(dir,hitnormal);//将平面坐标改为斜面坐标
         }
     }
     
     private bool SlopCheckVertical(Vector2 checkPos) 
     {
-       RaycastHit2D hit = Physics2D.Raycast(checkPos,Vector2.down,slopecheckDistance,whatIsGround);
+       RaycastHit2D hit = Physics2D.Raycast(checkPos,Vector2.down,slopecheckDistance,whatIsGround);//判断是否在地面，是否给出射线
         if (hit)
         {
             hitnormal = hit.normal;
-           Vector2 slopdown = Vector2.Perpendicular(hit.normal);
-            float slopeangle = Vector2.Angle(hit.normal, Vector2.up);
+           Vector2 slopdown = Vector2.Perpendicular(hit.normal);//X射线
+            float slopeangle = Vector2.Angle(hit.normal, Vector2.up);//Y射线
             Debug.DrawRay(hit.point,slopdown,Color.blue);
             Debug.DrawRay(hit.point,hit.normal,Color.red);
         }
         return true;
     }
-
+   
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.transform.tag == "LightProp")
+        if (collision.transform.tag == "LightProp")//拾取手电筒道具
         {
-            flashlight.gameObject.SetActive(true);
-            pressure.Eable();
-            Destroy(props.gameObject);
+            flashlight.gameObject.SetActive(true);//产生光照
+            pressure.Eable();//压力移动
+            Destroy(lightobj);//销毁道具
         }
     }
     private void OnTriggerStay2D(Collider2D collision)
     {
         if (collision.transform.tag == "Repair")
         {
-            gameui.StartRead();
-            flashlight.gameObject.SetActive(false);
-            if (Input.GetKey(KeyCode.E))
+            RepairTest target = collision.GetComponent<RepairTest>();//修理点位列表
+            target.StartRead();//开始进行修理读条
+            flashlight.gameObject.SetActive(false);//角色灯光消失
+            if (Input.GetKey(KeyCode.E))//E键进行读条
             {
                 sprite.sprite = repairsprite;
-                RepairTest target = collision.GetComponent<RepairTest>();
-                gameui.ReadLine(repairspeed * Time.deltaTime, target);
+                target.ReadLine(repairspeed * Time.deltaTime);//进行读条
             }
            
         }
@@ -154,13 +164,9 @@ public class Player : MonoBehaviour
     {
         if (collision.transform.tag == "Repair")
         {
-            gameui.FinishRead();
-            flashlight.gameObject.SetActive(true);
-        }
-        if (collision.gameObject.tag == "Exit")
-        {
-            cameras.IsElevator(true);
-            pressure.Stop();
+            RepairTest target = collision.GetComponent<RepairTest>();
+            target.FinishRead();//结束读条
+            flashlight.gameObject.SetActive(true);//开启角色灯光
         }
     }
     private void OnCollisionEnter2D(Collision2D collision)
@@ -172,11 +178,12 @@ public class Player : MonoBehaviour
         if (collision.gameObject.tag == "ground")
         {
             isground = true;
-        }
-        if (collision.transform.tag == "Door")
+        }//判断是否在楼梯，地面或者平台
+        if (collision.transform.tag == "Door")//安全出口
         {
-            transform.position = Exit.transform.position;
-           
+            Time.timeScale = 0;//时间暂停
+            gameui.GameWin();//触发游戏胜利UI
+
         }
 
     }
@@ -185,14 +192,15 @@ public class Player : MonoBehaviour
         if (collision.gameObject.tag == "ground")
         {
             isground = false;
-        }
+        }// 判断是否在楼梯，地面或者平台
     }
     public void Repair(RepairTest repair)
     {
-        repairs.Remove(repair);
-        if (repairs.Count == 0)
+        repairs.Remove(repair);//移除修理点
+        if (repairs.Count == 0)//判断修理点是否全部完成
         {
-            Door.gameObject.SetActive(true);
+            Door.gameObject.SetActive(true);//安全出口显现
         }
     }
+ 
 }

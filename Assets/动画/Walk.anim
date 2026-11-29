@@ -21,15 +21,15 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: 2120716372, guid: 9e2058ac6d8901142a94c5c8c55be1c8, type: 3}
+      value: {fileID: 398150985, guid: ca2ddafcb7af93a488a7e140656fe61a, type: 3}
     - time: 0.083333336
-      value: {fileID: 1454339036, guid: 9e2058ac6d8901142a94c5c8c55be1c8, type: 3}
+      value: {fileID: -131563375, guid: ca2ddafcb7af93a488a7e140656fe61a, type: 3}
     - time: 0.16666667
-      value: {fileID: 371591327, guid: 9e2058ac6d8901142a94c5c8c55be1c8, type: 3}
+      value: {fileID: -124488121, guid: ca2ddafcb7af93a488a7e140656fe61a, type: 3}
     - time: 0.25
-      value: {fileID: 1174364905, guid: 9e2058ac6d8901142a94c5c8c55be1c8, type: 3}
+      value: {fileID: -1289320717, guid: ca2ddafcb7af93a488a7e140656fe61a, type: 3}
     - time: 0.33333334
-      value: {fileID: 2120716372, guid: 9e2058ac6d8901142a94c5c8c55be1c8, type: 3}
+      value: {fileID: 398150985, guid: ca2ddafcb7af93a488a7e140656fe61a, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -52,11 +52,11 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: 2120716372, guid: 9e2058ac6d8901142a94c5c8c55be1c8, type: 3}
-    - {fileID: 1454339036, guid: 9e2058ac6d8901142a94c5c8c55be1c8, type: 3}
-    - {fileID: 371591327, guid: 9e2058ac6d8901142a94c5c8c55be1c8, type: 3}
-    - {fileID: 1174364905, guid: 9e2058ac6d8901142a94c5c8c55be1c8, type: 3}
-    - {fileID: 2120716372, guid: 9e2058ac6d8901142a94c5c8c55be1c8, type: 3}
+    - {fileID: 398150985, guid: ca2ddafcb7af93a488a7e140656fe61a, type: 3}
+    - {fileID: -131563375, guid: ca2ddafcb7af93a488a7e140656fe61a, type: 3}
+    - {fileID: -124488121, guid: ca2ddafcb7af93a488a7e140656fe61a, type: 3}
+    - {fileID: -1289320717, guid: ca2ddafcb7af93a488a7e140656fe61a, type: 3}
+    - {fileID: 398150985, guid: ca2ddafcb7af93a488a7e140656fe61a, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}

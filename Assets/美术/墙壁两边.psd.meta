@@ -165,7 +165,7 @@ TextureImporter:
       "\u5899\u58C1\u4E24\u8FB9_0": 1893539215
       "\u5899\u58C1\u4E24\u8FB9_1": -2023011800
   mipmapLimitGroupName: 
-  pSDRemoveMatte: 0
+  pSDRemoveMatte: 1
   userData: 
   assetBundleName: 
   assetBundleVariant: 

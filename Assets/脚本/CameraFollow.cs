@@ -6,39 +6,34 @@ using UnityEngine;
 
 public class CameraFollow : MonoBehaviour
 {
-    public Transform target;
-    public float smoothSpeed = 0.08f;
-    public Vector3 offset;
-    private bool initDone;
-    private bool elevator =false;
-    void LateUpdate()
-    {
-        if (elevator) 
-        {
-            return; 
-        }
-            if (target == null) return;
+    public Transform target;//获取角色坐标
+    public float smoothSpeed = 0.08f;//镜头移动的平滑程度
 
-            Vector3 targetPos = target.position + offset;
-            if (!initDone)
-            {
-                transform.position = targetPos;
-                initDone = true;
-                return;
-            }
-            transform.position = Vector3.Lerp(transform.position, targetPos, smoothSpeed);
-        
-    }
-    public void IsElevator(bool iselevator)
+    private Vector3 local;//用于储存初始坐标
+    void Start()
     {
-        if (iselevator)
+        local = transform.localPosition;//定位初始坐标
+    }
+    void Update()
+    {
+        Camera camsize = Camera.main;//获取镜头尺寸
+        float cameraheight = camsize.orthographicSize;//获取镜头高度
+        //Debug.Log(cameraheight);
+        Vector3 targetPos = new Vector3(transform.position.x,transform.position.y+cameraheight*2f-3f,-10.0f);//镜头移动的坐标
+        if (target.position.y >= transform.position.y + cameraheight )//判断角色是否超出镜头
         {
-            elevator = true;
+            transform.position = targetPos;//镜头移动到需要的坐标
         }
         else
         {
-            elevator = false;
+            return;//镜头不移动
         }
-        
+            transform.position = Vector3.Lerp(transform.position, targetPos, smoothSpeed);//镜头平滑移动的方法
+         
     }
+    public void Init()
+    {
+        transform.position = local;//回归原来位置
+    }
+ 
 }
