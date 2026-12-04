@@ -8,4 +8,19 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 2cda990e2423bbf4892e6590ba056729
+  - enabled: 1
+    path: Assets/Scenes/sky ladder1.unity
+    guid: e6aa479cf0543544e98d8586c6bc78d6
+  - enabled: 1
+    path: Assets/Scenes/sky ladder2.unity
+    guid: 2dab8d6ca0b2ead418af53e51e42f79a
+  - enabled: 1
+    path: Assets/Scenes/sky ladder3.unity
+    guid: ac788112584a046408d4553981c9730d
+  - enabled: 1
+    path: Assets/Scenes/sky ladder4.unity
+    guid: f3d113ccd34f5a24aa21a5217921e5c8
+  - enabled: 1
+    path: Assets/Scenes/sky ladder5.unity
+    guid: a93c04d376dfe3748bb2cc2b9967ce07
   m_configObjects: {}

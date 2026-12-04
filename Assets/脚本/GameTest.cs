@@ -19,7 +19,7 @@ public class GameTest : MonoBehaviour
 
     public Button restart1;//获取失败的重启按钮
     public Button restart2;//获取胜利的重启按钮
-   
+    public Button next;
     
     public Collider2D presszone2;//获取压力源的碰撞体
     private float playerpos;//角色向下的距离
@@ -58,6 +58,7 @@ public class GameTest : MonoBehaviour
     {
         panelwin.SetActive(true);//显示胜利UI
         restart2.onClick.AddListener(GameRestart);//重启游戏
+        next.onClick.AddListener(NextGame);
     }
     public void Gamelose()
     {
@@ -67,5 +68,9 @@ public class GameTest : MonoBehaviour
     public void GameRestart()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);//重新加载场景恢复到原来的样子
+    }
+    public void NextGame()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex+1);
     }
 }

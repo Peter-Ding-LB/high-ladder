@@ -4,7 +4,7 @@ using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
-
+using UnityEngine.SceneManagement;
 public class Player : MonoBehaviour
 {
 
@@ -47,6 +47,8 @@ public class Player : MonoBehaviour
     private Vector2 collidersize;//计算角色碰撞体的大小
     private Vector2 dir;//用于移动的名字
     private Vector2 local;//用于储存初始坐标
+
+    private Vector3 localpos = new Vector3(-0.5f,-3.04f,0);//第一关的初始化坐标
     void Start()
     {
         rg = GetComponent<Rigidbody2D>();
@@ -103,10 +105,16 @@ public class Player : MonoBehaviour
     {
         flashlight.gameObject.SetActive(false);//灯光关闭
         transform.position = local;//回归原来位置
-        lightobj=Instantiate(props.gameObject);//初始化手电筒道具
-    
-    }
+        if (SceneManager.GetActiveScene().name == "sky ladder1")
+        {
+            lightobj = Instantiate(props.gameObject, localpos, Quaternion.identity);//第一关初始化手电筒道具 
 
+        }
+        else
+        {
+            lightobj = Instantiate(props.gameObject);
+        }
+    }
     public float Angle(Vector2 a,Vector2 b)
     {
 
