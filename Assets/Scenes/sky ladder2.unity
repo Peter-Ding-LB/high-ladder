@@ -135,7 +135,7 @@ GameObject:
   - component: {fileID: 2855727}
   - component: {fileID: 2855726}
   m_Layer: 5
-  m_Name: Back
+  m_Name: LoseBack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3160,7 +3160,7 @@ GameObject:
   - component: {fileID: 726901218}
   - component: {fileID: 726901217}
   m_Layer: 5
-  m_Name: Back
+  m_Name: WinBack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3983,8 +3983,8 @@ CapsuleCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.003884077, y: 0.021455884}
-  m_Size: {x: 0.48347998, y: 0.7525201}
+  m_Offset: {x: -0.003884077, y: 0.0031391382}
+  m_Size: {x: 0.48347998, y: 0.6487248}
   m_Direction: 0
 --- !u!95 &862967139
 Animator:
@@ -5299,6 +5299,8 @@ MonoBehaviour:
   restart1: {fileID: 1849324040}
   restart2: {fileID: 727083981}
   next: {fileID: 514143278}
+  winback: {fileID: 726901217}
+  loseback: {fileID: 2855726}
   presszone2: {fileID: 890249916}
 --- !u!1 &1447937789
 GameObject:
